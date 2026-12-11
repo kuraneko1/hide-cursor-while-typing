@@ -1,0 +1,27 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y python3-evdev python3-dbus python3-gi shellcheck
+      - name: Unit tests
+        run: /usr/bin/python3 -m unittest discover -s tests -v
+      - name: Daemon selftest
+        run: /usr/bin/python3 daemon/hide_cursor_while_typing.py --selftest
+      - name: ShellCheck
+        run: shellcheck install.sh uninstall.sh
+      - name: Validate metadata.json
+        run: /usr/bin/python3 -m json.tool metadata.json > /dev/null
+      - name: Check extension.js syntax
+        run: |
+          cp extension.js /tmp/extension.mjs
+          node --check /tmp/extension.mjs
