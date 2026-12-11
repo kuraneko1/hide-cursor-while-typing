@@ -1,0 +1,12 @@
+[Unit]
+Description=Hide Cursor While Typing daemon (sends Hide/Show requests to the GNOME Shell extension)
+Documentation=https://github.com/kuraneko1/hide-cursor-while-typing
+
+[Service]
+Type=simple
+ExecStart="@APP_DIR@/hide_cursor_while_typing.py"
+Restart=on-failure
+RestartSec=2
+
+[Install]
+WantedBy=default.target

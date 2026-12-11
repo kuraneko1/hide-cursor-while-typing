@@ -1,0 +1,12 @@
+{
+  "name": "Hide Cursor While Typing",
+  "description": "Hides the mouse cursor while you type (like Windows) and shows it again when the mouse moves. Requires the companion evdev daemon; see the GitHub repository (README) for installation.",
+  "uuid": "hide-cursor-while-typing@kuraneko1",
+  "version": 1,
+  "url": "https://github.com/kuraneko1/hide-cursor-while-typing",
+  "shell-version": [
+    "45",
+    "46",
+    "47"
+  ]
+}
