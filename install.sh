@@ -50,7 +50,7 @@ when the session starts:
 
     gnome-extensions enable hide-cursor-while-typing@kuraneko1
 
-(GNOME on Wayland cannot load new extensions without re-login.
+(GNOME cannot load new extensions without re-login.
 Do NOT use "gnome-shell --replace" for this.)
 
 Check that everything works:

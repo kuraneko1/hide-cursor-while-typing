@@ -497,7 +497,7 @@ def run_selftest():
 
 def main():
     parser = argparse.ArgumentParser(
-        description="Hide the GNOME/Wayland mouse cursor while typing.")
+        description="Hide the GNOME mouse cursor while typing (Wayland and X11).")
     parser.add_argument("--dry-run", action="store_true",
                         help="print Hide/Show requests instead of calling D-Bus")
     parser.add_argument("--no-ignore-modifiers", action="store_true",

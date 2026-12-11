@@ -2,7 +2,7 @@
 
 [日本語](README.md) | English
 
-Hide the mouse cursor while you type — like Windows — on **GNOME / Wayland**.
+Hide the mouse cursor while you type — like Windows — on **GNOME** (Wayland and X11 sessions both supported).
 The cursor disappears as soon as you start typing and comes back the moment
 you move the mouse or click.
 
@@ -33,7 +33,7 @@ So this project has two cooperating parts:
 
 ## Requirements
 
-- GNOME Shell 45, 46 or 47, on a Wayland session
+- GNOME Shell 45, 46 or 47 (verified on both Wayland and X11 sessions)
 - Python 3 with `evdev` and `dbus` (and PyGObject) — on Debian/Ubuntu:
   `sudo apt install python3-evdev python3-dbus python3-gi`
 - Permission to read the input devices of your seat. Normally
@@ -42,7 +42,8 @@ So this project has two cooperating parts:
   permission errors, add your user to the `input` group and re-login:
   `sudo usermod -aG input $USER`
 
-On X11 you do not need this project at all — just use
+On X11, classic tools also work, but this project runs on X11 sessions
+too (the demo GIF above was recorded on X11). See e.g.
 [xbanish](https://github.com/jcs/xbanish).
 
 ## Installation
@@ -53,18 +54,18 @@ cd hide-cursor-while-typing
 ./install.sh
 ```
 
-Then **log out and log back in** (GNOME on Wayland only discovers new
+Then **log out and log back in** (GNOME only discovers new
 extensions at login; do *not* use `gnome-shell --replace`) and run:
 
 ```sh
 gnome-extensions enable hide-cursor-while-typing@kuraneko1
 ```
 
-The daemon is managed by a systemd *user* service:
+The daemon is managed by a systemd *user* service; install.sh already
+enables and starts it:
 
 ```sh
 systemctl --user status hide-cursor-while-typing.service   # check
-systemctl --user enable --now hide-cursor-while-typing.service
 journalctl --user -u hide-cursor-while-typing.service -f   # logs
 ```
 
@@ -80,6 +81,8 @@ journalctl --user -u hide-cursor-while-typing.service -f   # logs
                           ms of no movement (default 100), so isolated sensor
                           noise can never add up over time
 --no-ignore-modifiers     modifier-only presses (Ctrl, Alt, ...) also hide the cursor
+--grab                    exclusively grab the watched devices (not recommended;
+                          prevents other clients from receiving input)
 --dry-run                 print Hide/Show requests instead of calling D-Bus
 --selftest                run the built-in synthetic event tests
 ```
@@ -99,13 +102,14 @@ options to `ExecStart`, then `systemctl --user daemon-reload` and
 - **Cursor themes are *not* included.** This repository does not bundle any
   cursor theme packages (e.g. the Windows-derived FES themes the author
   uses). If you want an animated cursor theme like the one in the
-  screenshots, download it yourself from its original distributor and
+  demo GIF, download it yourself from its original distributor and
   convert/install it separately (for ANI/CUR packages a tool like
   [`xcursorgen`](https://gitlab.freedesktop.org/xorg/app/xcursorgen)
   with [`icotool`](https://www.nongnu.org/icoutils/) can help).
-- Already-running applications keep their own client-side cursors on
-  Wayland; the extension controls the compositor cursor, which is what
-  overlaps text while typing.
+- The extension controls the compositor pointer visibility. On the
+  author's setup (GNOME 46, both Wayland and X11) the cursor hides in
+  every application, but apps that draw their own client-side cursor may
+  not be affected.
 - If the cursor never hides: is the extension enabled (`gnome-extensions
   list --enabled`)? Does `systemctl --user status hide-cursor-while-typing`
   show device permission errors?
