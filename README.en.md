@@ -6,6 +6,8 @@ Hide the mouse cursor while you type — like Windows — on **GNOME / Wayland**
 The cursor disappears as soon as you start typing and comes back the moment
 you move the mouse or click.
 
+![Demo: cursor visibility while typing, without and with the extension](docs/demo.gif)
+
 ## Why does this need two parts?
 
 On Wayland, applications cannot control the compositor's cursor; that is why

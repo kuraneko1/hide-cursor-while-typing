@@ -5,6 +5,8 @@
 タイピング中はマウスカーソルを隠す — Windowsと同じ挙動を **GNOME / Wayland** で実現します。
 キーを打ち始めるとカーソルが消え、マウスを動かしたりクリックしたりするとすぐに戻ります。
 
+![デモ: 導入前後でタイピング中のカーソル表示を比較](docs/demo.gif)
+
 ## なぜ2部構成なのか
 
 Waylandではアプリケーションがコンポジタのカーソルを制御できません。そのため、X11時代の定番ツール（`xbanish`、`unclutter -keystroke`）はWaylandで使えず、[elcste/hide-cursor](https://github.com/elcste/hide-cursor) も「非アクティブ時」にしかカーソルを隠せず、「タイピング中」の非表示はできません。
